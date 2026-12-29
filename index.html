@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7e3d9">
+  <meta name="description" content="Полигон 96×64 м: персонаж, оружие в руках, роботы и волны.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=4454eda94f73">
+  <title>Полигон 07 — роботы и волны</title>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/arena-details.js":"./js/arena-details.js?v=1403329f621c","./js/arena.js":"./js/arena.js?v=7c1a2bfcadc3","./js/audio.js":"./js/audio.js?v=87193c78df2f","./js/avatar.js":"./js/avatar.js?v=fc982e1e4f3a","./js/balcony.js":"./js/balcony.js?v=e7bacbeb5d37","./js/environment.js":"./js/environment.js?v=bf542f08e8b9","./js/gait.js":"./js/gait.js?v=c0597d7aeef6","./js/human-model.js":"./js/human-model.js?v=f325f9b9b279","./js/main.js":"./js/main.js?v=f751e3ad23d6","./js/materials.js":"./js/materials.js?v=829f85d9b868","./js/navigation.js":"./js/navigation.js?v=bba5cdce5894","./js/player.js":"./js/player.js?v=66bad5402465","./js/robot-model.js":"./js/robot-model.js?v=f700e722ed1a","./js/robots.js":"./js/robots.js?v=be90630f617a","./js/screen.js":"./js/screen.js?v=78867b1c3cc7","./js/sky.js":"./js/sky.js?v=0565ba59e345","./js/supplies.js":"./js/supplies.js?v=85812cfedbb2","./js/traversal.js":"./js/traversal.js?v=97f6855f1a2f","./js/view-camera.js":"./js/view-camera.js?v=d305f520fc1f","./js/visuals.js":"./js/visuals.js?v=11ea673b8876","./js/waves.js":"./js/waves.js?v=afdb5f58cfdc","./js/weapon-model.js":"./js/weapon-model.js?v=987a71e53c83","./js/weapon.js":"./js/weapon.js?v=8f7d49e95634"}}</script>
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Трёхмерная тренировочная арена"></canvas>
+  <div class="landing-shade"></div>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Полигон 07 — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>ПОЛИГОН <b>/ 07</b><small>АВТОНОМНЫЙ ТРЕНИРОВОЧНЫЙ КОМПЛЕКС</small></span></a>
+    <span class="system-status"><i></i><span id="system-status">ЗАГРУЗКА АРЕНЫ</span></span>
+  </header>
+  <main class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="eyebrow"><span>04</span> РОБОТЫ И ВОЛНЫ</div>
+    <h1 id="intro-title">ПРОЙДИ<br>ВОЛНУ<span>.</span></h1>
+    <p class="description">Роботы идут по следу.<br>Используй укрытия и переживи волны.</p>
+    <div id="result-panel" class="result-panel" hidden><div><small>ВАШ СЧЁТ</small><b id="result-score">0</b></div><div><small>РЕКОРД</small><b id="result-best">0</b></div><div><small>ВОЛНА</small><b id="result-wave">1</b></div></div>
+    <div class="controls" aria-label="Управление">
+      <div><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Движение</span></div>
+      <div><span class="keys"><svg viewBox="0 0 20 24" aria-hidden="true"><rect x="4" y="2" width="12" height="20" rx="6"/><path d="M10 2v8M4 10h12"/></svg><span class="key-label">МЫШЬ</span></span><span>Обзор</span></div>
+      <div><span class="keys"><kbd class="wide">SHIFT</kbd></span><span>Бег</span></div>
+      <div><span class="keys"><kbd class="wide">ESC</kbd></span><span>Пауза</span></div>
+      <div><span class="keys"><kbd class="wide">ПРОБЕЛ</kbd></span><span>Прыжок</span></div>
+      <div><span class="keys"><kbd class="wide">ЛКМ</kbd></span><span>Выстрел</span></div>
+      <div><span class="keys"><kbd class="wide">R</kbd></span><span>Перезарядка</span></div>
+      <div><span class="keys"><kbd>V</kbd></span><span>Вид камеры</span></div>
+    </div>
+    <label class="sensitivity-control" for="mouse-sensitivity"><span>Чувствительность мыши</span><input id="mouse-sensitivity" type="range" min="0.4" max="2" step="0.05" value="1"><output id="sensitivity-value" for="mouse-sensitivity">1.0×</output></label>
+    <button id="start-button" type="button" disabled><span id="start-label">ЗАГРУЗКА…</span><span aria-hidden="true">↗</span></button>
+    <p id="screen-message" class="screen-message" role="status" aria-live="polite">Свечение робота предупреждает о выстреле.<br>3 попадания — робот уничтожен. После каждой третьей волны — аптечный ящик в центре.</p>
+  </main>
+  <aside class="arena-card" aria-label="Описание арены"><div class="arena-card-top"><span class="tiny-cross">+</span><span>СЕКТОР 07 / ПОЛИГОН</span><span>↗</span></div><strong>96 <span>×</span> 64 <small>М</small></strong><div class="arena-card-bottom"><span>ОТКРЫТОЕ НЕБО</span><span>ЯЩИКИ И УКРЫТИЯ</span></div></aside>
+  <footer class="footer"><span>ПРОТОТИП <i></i> ЭТАП 04 / 05</span><span>THREE.JS <b>•</b> БЕЗ СБОРКИ</span></footer>
+  <div class="hud" aria-hidden="true"><span id="damage-vignette" class="damage-vignette"></span><span class="hud-mode"><i></i> БОЕВОЙ ПОЛИГОН</span><span class="hud-stats"><span>ВОЛНА <b id="wave-value">1</b></span><span>СЧЁТ <b id="score-value">0</b></span><small id="wave-status">РОБОТОВ ОСТАЛОСЬ: 3</small></span><span id="supply-status" class="supply-status" role="status"></span><span class="crosshair"></span><span class="hud-help">ЛКМ — выстрел / R — перезарядка / ESC — пауза</span><span class="hud-sector">ПОЛИГОН / 07</span><span class="hud-health"><small>ЗДОРОВЬЕ</small><b id="health-value">100</b><i>/ 100</i></span><span class="hud-ammo"><small>МАГАЗИН</small><b id="ammo-current">30</b><i>/ <span id="ammo-capacity">30</span></i><span id="weapon-status">R — ПЕРЕЗАРЯДКА</span></span></div>
+  <noscript><div class="fatal">Для запуска арены включите JavaScript в браузере.</div></noscript>
+  <dialog id="device-notice" class="device-notice" aria-labelledby="device-notice-title" aria-describedby="device-notice-description">
+    <form method="dialog">
+      <p class="device-notice-label">УПРАВЛЕНИЕ ИГРОЙ</p>
+      <h2 id="device-notice-title">Для игры нужны клавиатура и мышь</h2>
+      <p id="device-notice-description">Откройте игру на компьютере или ноутбуке. Клавиатура нужна для движения, а мышь — для обзора и стрельбы.</p>
+      <button type="submit" autofocus>Понятно</button>
+    </form>
+  </dialog>
+  <script type="module">
+    const mobileDevice = navigator.userAgentData?.mobile ||
+      /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 1 && matchMedia('(pointer: coarse)').matches &&
+        matchMedia('(hover: none)').matches && !matchMedia('(any-pointer: fine)').matches);
+    if (mobileDevice) {
+      const notice = document.querySelector('#device-notice');
+      const dismissed = new Promise(resolve => notice.addEventListener('close', resolve, {once: true}));
+      notice.showModal();
+      await dismissed;
+    }
+    import('./js/main.js').catch((err) => {
+      console.error(err);
+      document.querySelector('#system-status').textContent = 'ОШИБКА ЗАГРУЗКИ';
+      document.querySelector('#screen-message').textContent = err && err.message ? err.message : String(err);
+      const btn = document.querySelector('#start-button');
+      btn.disabled = false;
+      btn.onclick = () => location.reload();
+      document.querySelector('#start-label').textContent = 'ПОВТОРИТЬ ЗАГРУЗКУ';
+    });
+  </script>
+</body>
+</html>
